@@ -21,8 +21,8 @@ concurrency:
 jobs:
   wake:
     runs-on: ubuntu-latest
-    # 180 seconds per app bounds even outage checks; setup time is also bounded.
-    timeout-minutes: 150
+    # 39 × (180s first visit + up to 5s jitter + up to 90s recheck), plus setup.
+    timeout-minutes: 215
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
@@ -57,6 +57,7 @@ jobs:
         run: >
           python streamlit_random_url_opener/playwright_wake/wake_streamlit_apps.py
           --limit "$WAKE_LIMIT"
+          --recheck-all
           --max-delay-seconds 5
           --wake-timeout-ms 180000
           --report-file wake-results.json
