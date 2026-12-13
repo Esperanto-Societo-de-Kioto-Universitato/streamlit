@@ -9,7 +9,13 @@ on:
         options: ["0", "5"]
         default: "0"
   schedule:
-    - cron: "17 */4 * * *"
+    # Six daily UTC slots, staggered across the four repositories.
+    - cron: "23 3 * * *"
+    - cron: "23 7 * * *"
+    - cron: "23 11 * * *"
+    - cron: "23 15 * * *"
+    - cron: "23 19 * * *"
+    - cron: "23 23 * * *"
 
 permissions:
   contents: read
